@@ -15,7 +15,8 @@ açıklamalarda.
 | Kullanıcının Zotero'sunda | Kurulu (18.09.2026) ama **devre dışı**: makinedeki Zotero 10.0.8'e güncellendi, manifest `strict_max_version: "9.*"` diyor (açık iş 1) |
 | Yayın                     | Yok. Hiç tag ya da release atılmadı; `update_url` derlemede doldurulur.                                                                |
 | Depo                      | GitHub'da **gizli**: `burakadeveci/zotero-tags-column`                                                                                 |
-| CI                        | Her push'ta lint + build + test (`ci.yml`). İlk koşu (16.12.2026) tamamen yeşil.                                                       |
+| CI                        | Her push'ta lint + build + test (`ci.yml`). 16.12.2026'daki koşuların hepsi yeşil.                                                     |
+| Yerel derleme             | `.scaffold/build/tags-column.xpi` 16.12.2026'da production modda yeniden derlendi; `tsc` temiz. Sınır hâlâ `9.*`.                      |
 | Kardeş depo               | [zotero-column-filters](https://github.com/burakadeveci/zotero-column-filters) 0.1.1                                                   |
 
 ## Geçmiş
@@ -54,9 +55,11 @@ konmadı. Eski arama kutusu filtresinin kodu saklanmadı.
    yeniden doğrula.
 2. Kardeş deponun CI testi kırmızı; muhtemelen aynı sürüm farkı (onun
    `docs/DEVIR.md` dosyasında).
-3. Dependabot (`.github/dependabot.yml`) push'tan hemen sonra iki PR açtı:
-   `@types/node` 24 → 26 (major) ve 5 küçük güncelleme. İkisi de birleştirilmedi.
-   Kullanıcı istemezse Dependabot kapatılabilir. PR'ları sormadan birleştirme.
+3. Dependabot (`.github/dependabot.yml`) push'tan hemen sonra 5 PR açtı
+   (16.12.2026). Bunların çoğu major sürüm atlaması: TypeScript 7, ESLint 10,
+   Mocha 12, `@types/node` 26; bir de küçük güncellemeler grubu. Hiçbiri
+   birleştirilmedi. Major atlamalar derleme ya da test kırabilir. Kullanıcı
+   istemezse Dependabot kapatılabilir. PR'ları sormadan birleştirme.
 4. Zotero 7/8 testi ya da `strict_min_version` değerini yükseltme kararı.
 5. Yayın istenirse önce depo herkese açık olmalı. Gizli depoda `update.json`
    indirilemez. `release.yml` yalnızca `v*` tag'iyle tetiklenir.
