@@ -15,7 +15,7 @@ açıklamalarda.
 | Kullanıcının Zotero'sunda | **Kurulu**, 18.09.2026'dan beri                                                      |
 | Yayın                     | Yok. Hiç tag ya da release atılmadı; `update_url` derlemede doldurulur.              |
 | Depo                      | GitHub'da **gizli**: `burakadeveci/zotero-tags-column`                               |
-| CI                        | Her push'ta lint + build + test (`ci.yml`). İlk koşunun sonucu bilinmiyor.           |
+| CI                        | Her push'ta lint + build + test (`ci.yml`). İlk koşu (15.12.2026) tamamen yeşil.     |
 | Kardeş depo               | [zotero-column-filters](https://github.com/burakadeveci/zotero-column-filters) 0.1.1 |
 
 ## Geçmiş
@@ -40,9 +40,11 @@ konmadı. Eski arama kutusu filtresinin kodu saklanmadı.
 
 ## Açık işler
 
-1. İlk CI koşusuna bak. Test job'u Zotero indirir ve ilk kez çalışıyor.
-2. Dependabot (`.github/dependabot.yml`) bağımlılık güncellemeleri için PR
-   açabilir. Kullanıcı istemezse kapatılabilir.
+1. Kardeş deponun CI testi kırmızı (onun `docs/DEVIR.md` dosyasında). Bu depo
+   etkilenmiyor.
+2. Dependabot (`.github/dependabot.yml`) push'tan hemen sonra iki PR açtı:
+   `@types/node` 24 → 26 (major) ve 5 küçük güncelleme. İkisi de birleştirilmedi.
+   Kullanıcı istemezse Dependabot kapatılabilir. PR'ları sormadan birleştirme.
 3. Zotero 7/8 testi ya da `strict_min_version` değerini yükseltme kararı.
 4. Yayın istenirse önce depo herkese açık olmalı. Gizli depoda `update.json`
    indirilemez. `release.yml` yalnızca `v*` tag'iyle tetiklenir.
