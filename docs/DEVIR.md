@@ -6,17 +6,17 @@ açıklamalarda.
 
 ## Durum
 
-| Konu                      | Durum                                                                                |
-| ------------------------- | ------------------------------------------------------------------------------------ |
-| Sürüm                     | 0.3.0 (`package.json`)                                                               |
-| ID                        | `tags-column@burakadeveci.github.io` (eskiden `toolbar-tag-filter@…`)                |
-| Test edilen Zotero        | 9.0.6, Windows. Zotero 7 ve 8 bildirilmiş ama hiç test edilmedi.                     |
-| Testler                   | 8 test (`test/*.test.ts`), gerçek bir Zotero içinde koşar                            |
-| Kullanıcının Zotero'sunda | **Kurulu**, 18.09.2026'dan beri                                                      |
-| Yayın                     | Yok. Hiç tag ya da release atılmadı; `update_url` derlemede doldurulur.              |
-| Depo                      | GitHub'da **gizli**: `burakadeveci/zotero-tags-column`                               |
-| CI                        | Her push'ta lint + build + test (`ci.yml`). İlk koşu (15.12.2026) tamamen yeşil.     |
-| Kardeş depo               | [zotero-column-filters](https://github.com/burakadeveci/zotero-column-filters) 0.1.1 |
+| Konu                      | Durum                                                                                                                                  |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Sürüm                     | 0.3.0 (`package.json`)                                                                                                                 |
+| ID                        | `tags-column@burakadeveci.github.io` (eskiden `toolbar-tag-filter@…`)                                                                  |
+| Test edilen Zotero        | Yerelde 9.0.6 (Windows). CI'da Zotero beta kanalı (aşağıda). 7, 8 ve 10 yerelde denenmedi.                                             |
+| Testler                   | 8 test (`test/*.test.ts`), gerçek bir Zotero içinde koşar                                                                              |
+| Kullanıcının Zotero'sunda | Kurulu (18.09.2026) ama **devre dışı**: makinedeki Zotero 10.0.8'e güncellendi, manifest `strict_max_version: "9.*"` diyor (açık iş 1) |
+| Yayın                     | Yok. Hiç tag ya da release atılmadı; `update_url` derlemede doldurulur.                                                                |
+| Depo                      | GitHub'da **gizli**: `burakadeveci/zotero-tags-column`                                                                                 |
+| CI                        | Her push'ta lint + build + test (`ci.yml`). İlk koşu (16.12.2026) tamamen yeşil.                                                       |
+| Kardeş depo               | [zotero-column-filters](https://github.com/burakadeveci/zotero-column-filters) 0.1.1                                                   |
 
 ## Geçmiş
 
@@ -40,13 +40,25 @@ konmadı. Eski arama kutusu filtresinin kodu saklanmadı.
 
 ## Açık işler
 
-1. Kardeş deponun CI testi kırmızı (onun `docs/DEVIR.md` dosyasında). Bu depo
-   etkilenmiyor.
-2. Dependabot (`.github/dependabot.yml`) push'tan hemen sonra iki PR açtı:
+1. **Zotero 10 uyumu (öncelikli).** Kullanıcının Zotero'su 10.0.8 ve eklentiyi
+   uyumsuz saydı: profildeki `extensions.json`'da `appDisabled: true`,
+   `active: false`. Sınır `addon/manifest.json` dosyasındaki
+   `strict_max_version: "9.*"`. CI testleri Zotero **beta** kanalında geçiyor:
+   scaffold Linux'ta `channel=beta` indiriyor. Beta sürüm numarası logda
+   yazmıyor, sınırın orada neden engel olmadığı da doğrulanmadı. İyi bir
+   işaret, ama Zotero 10'da doğrulama değil. Yapılacak:
+   sınırı `10.*`'a çek, `npm run test:once` ile yerel Zotero 10.0.8'de koştur
+   (`.env` aynı `zotero.exe`'yi gösteriyor; gerçek pencere açar, kullanıcıya
+   sor), `npm run build`, kullanıcıya kurdur. Tek iç yapı bağımlılığını
+   (`zoteroInternals.ts`, satır önbelleği) Zotero 10'un `omni.ja` kaynağından
+   yeniden doğrula.
+2. Kardeş deponun CI testi kırmızı; muhtemelen aynı sürüm farkı (onun
+   `docs/DEVIR.md` dosyasında).
+3. Dependabot (`.github/dependabot.yml`) push'tan hemen sonra iki PR açtı:
    `@types/node` 24 → 26 (major) ve 5 küçük güncelleme. İkisi de birleştirilmedi.
    Kullanıcı istemezse Dependabot kapatılabilir. PR'ları sormadan birleştirme.
-3. Zotero 7/8 testi ya da `strict_min_version` değerini yükseltme kararı.
-4. Yayın istenirse önce depo herkese açık olmalı. Gizli depoda `update.json`
+4. Zotero 7/8 testi ya da `strict_min_version` değerini yükseltme kararı.
+5. Yayın istenirse önce depo herkese açık olmalı. Gizli depoda `update.json`
    indirilemez. `release.yml` yalnızca `v*` tag'iyle tetiklenir.
 
 ## Yeni makinede kurulum
