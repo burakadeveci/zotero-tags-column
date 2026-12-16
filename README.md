@@ -12,9 +12,8 @@ Adds a **Tags** column to the Zotero items list.
 - Stays up to date when tags are added, renamed or deleted
 - Follows the Tag Selector's "Display Automatic" setting
 
-Status: early development. Tested on Zotero 9.0.6 (Windows) and 10.0.8 /
-10.0.10 (Linux); CI also runs the tests on Windows. Zotero 7 and 8 are
-declared compatible but have not been tested yet.
+Status: early development. For the tested Zotero versions, see
+[Known limitations](#known-limitations).
 
 ## Installation
 
@@ -66,6 +65,22 @@ The rename and delete tests fail without it.
 an option of its own. When the Tag Selector hides automatic tags (those added
 by import or translators), the column hides them too, so both always show the
 same set of tags.
+
+## Known limitations
+
+- **Zotero 7 and 8 have not been tested.** The plugin declares Zotero 7–10
+  compatible, but it has only been tested on Zotero 9.0.6 (Windows) and
+  10.0.8 / 10.0.10 (Linux), and CI tests only the current release and beta.
+  Next step: test on 7 and 8, or raise the minimum version.
+- **macOS has not been tested.** Neither the local tests nor CI run on macOS.
+- **Sorting uses the shown text.** Items are ordered by their tag list as a
+  whole, so effectively by their alphabetically first tag. You cannot sort by
+  one particular tag.
+- **The one Zotero internal can break.** If a Zotero update changes the row
+  cache described above, renamed or deleted tags will show their old names
+  again. The rename and delete tests catch this, also in the beta CI run.
+- **Speed has not been measured.** The tests use three items; large libraries
+  or items with many tags have not been tried.
 
 ## Development
 
