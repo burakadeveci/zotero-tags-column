@@ -59,11 +59,14 @@ konmadı. Eski arama kutusu filtresinin kodu saklanmadı.
    sınırını denetlemez. Kalan: `.xpi`'yi kullanıcının Zotero'suna kurmak.
 2. Kardeş deponun CI testi Zotero 10'daki çoklu koleksiyon değişikliği
    yüzünden kırmızıydı; 0.2.0'da düzeltildi.
-3. Dependabot (`.github/dependabot.yml`) push'tan hemen sonra 5 PR açtı
-   (16.12.2026). Bunların çoğu major sürüm atlaması: TypeScript 7, ESLint 10,
-   Mocha 12, `@types/node` 26; bir de küçük güncellemeler grubu. Hiçbiri
-   birleştirilmedi. Major atlamalar derleme ya da test kırabilir. Kullanıcı
-   istemezse Dependabot kapatılabilir. PR'ları sormadan birleştirme.
+3. Dependabot güncellemeleri alındı (16.12.2026, kullanıcı istedi):
+   ESLint 10, Mocha 12, `@types/node` 26, `zotero-plugin-toolkit` 6.0.0,
+   scaffold 0.9.4 ve küçük güncellemeler. PR'lar birleştirilmek yerine
+   güncellemeler `main`'e doğrudan uygulandı (hepsi aynı kilit dosyasına
+   dokunuyordu), testler geçti. **TypeScript 7 alınmadı:** typescript-eslint
+   yalnızca TypeScript < 6.1'i destekliyor, 7'de ESLint çöküyor. Yerine 6.0.3
+   alındı, `dependabot.yml`'de >= 6.1 yok sayılıyor; typescript-eslint
+   desteklediğinde bu satırı kaldır. PR'ları sormadan birleştirme.
 4. Zotero 7/8 testi ya da `strict_min_version` değerini yükseltme kararı.
 
 ## Yeni makinede kurulum
