@@ -6,18 +6,18 @@ açıklamalarda.
 
 ## Durum
 
-| Konu                      | Durum                                                                                                                                            |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Sürüm                     | 0.3.1 (`package.json`)                                                                                                                           |
-| ID                        | `tags-column@burakadeveci.github.io` (eskiden `toolbar-tag-filter@…`)                                                                            |
-| Test edilen Zotero        | Yerelde 9.0.6 (Windows) ve 10.0.10 (Linux, 16.12.2026, 8/8). CI'da Zotero beta kanalı. 7 ve 8 denenmedi.                                         |
-| Testler                   | 8 test (`test/*.test.ts`), gerçek bir Zotero içinde koşar                                                                                        |
-| Kullanıcının Zotero'sunda | 0.3.0 kurulu ama **devre dışı** (Zotero 10, sınır `9.*`). 0.3.1 (`10.*`) derlendi, kurulması bekleniyor.                                         |
-| Yayın                     | Yok. Hiç tag ya da release atılmadı; `update_url` derlemede doldurulur.                                                                          |
-| Depo                      | GitHub'da **gizli**: `burakadeveci/zotero-tags-column`                                                                                           |
-| CI                        | Her push'ta lint, build ve test. Test üç ortamda: Linux + Zotero release, Linux + Zotero beta, Windows + Zotero release (16.12.2026'da eklendi). |
-| Yerel derleme             | `.scaffold/build/tags-column.xpi` 0.3.1, 16.12.2026'da Linux'ta production modda derlendi; `tsc` temiz.                                          |
-| Kardeş depo               | [zotero-column-filters](https://github.com/burakadeveci/zotero-column-filters) 0.2.0 (yalnızca Zotero 10)                                        |
+| Konu                      | Durum                                                                                                                                                                |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sürüm                     | 0.3.1 (`package.json`)                                                                                                                                               |
+| ID                        | `tags-column@burakadeveci.github.io` (eskiden `toolbar-tag-filter@…`)                                                                                                |
+| Test edilen Zotero        | Yerelde 9.0.6 (Windows) ve 10.0.10 (Linux, 16.12.2026, 8/8). CI'da Zotero beta kanalı. 7 ve 8 denenmedi.                                                             |
+| Testler                   | 8 test (`test/*.test.ts`), gerçek bir Zotero içinde koşar                                                                                                            |
+| Kullanıcının Zotero'sunda | Linux makinesinde (Zotero 10.0.10, `~/.zotero`) 0.3.1 kurulu ve etkin (16.12.2026). Windows makinesine henüz kurulmadı.                                              |
+| Yayın                     | v0.3.1, 16.12.2026'da GitHub Releases'ta yayınlandı (CI `release.yml`). `update.json` 'release' etiketinde; kurulu eklentiler güncellemeleri kendiliğinden alır.     |
+| Depo                      | GitHub'da **herkese açık** (16.12.2026'dan beri): `burakadeveci/zotero-tags-column`                                                                                  |
+| CI                        | Her push'ta lint, build ve test; test üç ortamda: Linux + Zotero release, Linux + Zotero beta, Windows + Zotero release. 16.12.2026'da hepsi yeşil (Windows'ta 8/8). |
+| Yerel derleme             | `.scaffold/build/tags-column.xpi` 0.3.1, 16.12.2026'da Linux'ta production modda derlendi; `tsc` temiz.                                                              |
+| Kardeş depo               | [zotero-column-filters](https://github.com/burakadeveci/zotero-column-filters) 0.2.0 (yalnızca Zotero 10)                                                            |
 
 ## Geçmiş
 
@@ -34,6 +34,8 @@ açıklamalarda.
 - **16.12.2026:** Bu devir notları eklendi ve depo GitHub'a gizli olarak gönderildi.
 - **16.12.2026, 0.3.1:** Geliştirme bir CachyOS (Linux) makinesine taşındı.
   Zotero 10 için sınır `10.*` yapıldı.
+- **16.12.2026:** Depo herkese açıldı, v0.3.1 yayınlandı. Yeni sürüm için: `package.json`
+  sürümünü artır, commit'le, `git tag -a vX.Y.Z` ve tag'i push et.
 
 Asıl geliştirme sohbeti (16–17.09) Claude Code'un 30 günlük otomatik
 temizliğinde silindi. Geriye yalnızca kullanıcının kendi mesajları kaldı. Bu
@@ -58,8 +60,6 @@ konmadı. Eski arama kutusu filtresinin kodu saklanmadı.
    birleştirilmedi. Major atlamalar derleme ya da test kırabilir. Kullanıcı
    istemezse Dependabot kapatılabilir. PR'ları sormadan birleştirme.
 4. Zotero 7/8 testi ya da `strict_min_version` değerini yükseltme kararı.
-5. Yayın istenirse önce depo herkese açık olmalı. Gizli depoda `update.json`
-   indirilemez. `release.yml` yalnızca `v*` tag'iyle tetiklenir.
 
 ## Yeni makinede kurulum
 
