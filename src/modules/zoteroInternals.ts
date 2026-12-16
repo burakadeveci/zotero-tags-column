@@ -5,8 +5,9 @@
  * The column itself uses the public Zotero.ItemTreeManager API, but keeping it
  * up to date needs the items tree's row cache (see invalidateItemRows).
  *
- * Verified against Zotero 9.0.6 (app/omni.ja):
+ * Verified against Zotero 9.0.6 and 10.0.10 (app/omni.ja):
  *  - itemTree.js    _getRowData() caches every column value in _rowCache[itemID]
+ *                   (Zotero 10: _rowMap is a getter for rowProvider.rowMap)
  *                   notify('item-tag') only calls tree.invalidateRow(), the cache is kept
  *  - data/tags.js   rename() / removeFromLibrary() only send `item-tag` notifications
  *  - containers/tagSelectorContainer.js  "Display Automatic" is the

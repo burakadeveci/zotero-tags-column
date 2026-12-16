@@ -6,18 +6,18 @@ açıklamalarda.
 
 ## Durum
 
-| Konu                      | Durum                                                                                                                                  |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Sürüm                     | 0.3.0 (`package.json`)                                                                                                                 |
-| ID                        | `tags-column@burakadeveci.github.io` (eskiden `toolbar-tag-filter@…`)                                                                  |
-| Test edilen Zotero        | Yerelde 9.0.6 (Windows). CI'da Zotero beta kanalı (aşağıda). 7, 8 ve 10 yerelde denenmedi.                                             |
-| Testler                   | 8 test (`test/*.test.ts`), gerçek bir Zotero içinde koşar                                                                              |
-| Kullanıcının Zotero'sunda | Kurulu (18.09.2026) ama **devre dışı**: makinedeki Zotero 10.0.8'e güncellendi, manifest `strict_max_version: "9.*"` diyor (açık iş 1) |
-| Yayın                     | Yok. Hiç tag ya da release atılmadı; `update_url` derlemede doldurulur.                                                                |
-| Depo                      | GitHub'da **gizli**: `burakadeveci/zotero-tags-column`                                                                                 |
-| CI                        | Her push'ta lint + build + test (`ci.yml`). 16.12.2026'daki koşuların hepsi yeşil.                                                     |
-| Yerel derleme             | `.scaffold/build/tags-column.xpi` 16.12.2026'da production modda yeniden derlendi; `tsc` temiz. Sınır hâlâ `9.*`.                      |
-| Kardeş depo               | [zotero-column-filters](https://github.com/burakadeveci/zotero-column-filters) 0.1.1                                                   |
+| Konu                      | Durum                                                                                                     |
+| ------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Sürüm                     | 0.3.1 (`package.json`)                                                                                    |
+| ID                        | `tags-column@burakadeveci.github.io` (eskiden `toolbar-tag-filter@…`)                                     |
+| Test edilen Zotero        | Yerelde 9.0.6 (Windows) ve 10.0.10 (Linux, 16.12.2026, 8/8). CI'da Zotero beta kanalı. 7 ve 8 denenmedi.  |
+| Testler                   | 8 test (`test/*.test.ts`), gerçek bir Zotero içinde koşar                                                 |
+| Kullanıcının Zotero'sunda | 0.3.0 kurulu ama **devre dışı** (Zotero 10, sınır `9.*`). 0.3.1 (`10.*`) derlendi, kurulması bekleniyor.  |
+| Yayın                     | Yok. Hiç tag ya da release atılmadı; `update_url` derlemede doldurulur.                                   |
+| Depo                      | GitHub'da **gizli**: `burakadeveci/zotero-tags-column`                                                    |
+| CI                        | Her push'ta lint + build + test (`ci.yml`). 16.12.2026'daki koşuların hepsi yeşil.                        |
+| Yerel derleme             | `.scaffold/build/tags-column.xpi` 0.3.1, 16.12.2026'da Linux'ta production modda derlendi; `tsc` temiz.   |
+| Kardeş depo               | [zotero-column-filters](https://github.com/burakadeveci/zotero-column-filters) 0.2.0 (yalnızca Zotero 10) |
 
 ## Geçmiş
 
@@ -32,6 +32,8 @@ açıklamalarda.
   kırılgan. Kullanıcı eski eklentiyi kaldırıp yenisini kurdu.
 - **15.12.2026:** İlk commit atıldı. Bu tarihe kadar depoda hiç commit yoktu.
 - **16.12.2026:** Bu devir notları eklendi ve depo GitHub'a gizli olarak gönderildi.
+- **16.12.2026, 0.3.1:** Geliştirme bir CachyOS (Linux) makinesine taşındı.
+  Zotero 10 için sınır `10.*` yapıldı.
 
 Asıl geliştirme sohbeti (16–17.09) Claude Code'un 30 günlük otomatik
 temizliğinde silindi. Geriye yalnızca kullanıcının kendi mesajları kaldı. Bu
@@ -41,20 +43,15 @@ konmadı. Eski arama kutusu filtresinin kodu saklanmadı.
 
 ## Açık işler
 
-1. **Zotero 10 uyumu (öncelikli).** Kullanıcının Zotero'su 10.0.8 ve eklentiyi
-   uyumsuz saydı: profildeki `extensions.json`'da `appDisabled: true`,
-   `active: false`. Sınır `addon/manifest.json` dosyasındaki
-   `strict_max_version: "9.*"`. CI testleri Zotero **beta** kanalında geçiyor:
-   scaffold Linux'ta `channel=beta` indiriyor. Beta sürüm numarası logda
-   yazmıyor, sınırın orada neden engel olmadığı da doğrulanmadı. İyi bir
-   işaret, ama Zotero 10'da doğrulama değil. Yapılacak:
-   sınırı `10.*`'a çek, `npm run test:once` ile yerel Zotero 10.0.8'de koştur
-   (`.env` aynı `zotero.exe`'yi gösteriyor; gerçek pencere açar, kullanıcıya
-   sor), `npm run build`, kullanıcıya kurdur. Tek iç yapı bağımlılığını
-   (`zoteroInternals.ts`, satır önbelleği) Zotero 10'un `omni.ja` kaynağından
-   yeniden doğrula.
-2. Kardeş deponun CI testi kırmızı; muhtemelen aynı sürüm farkı (onun
-   `docs/DEVIR.md` dosyasında).
+1. **Zotero 10 uyumu: yapıldı (0.3.1, 16.12.2026).** Sınır `10.*`. Testler
+   Zotero 10.0.10'da 8/8 geçti. `zoteroInternals.ts`'teki satır önbelleği
+   varsayımı 10.0.10'un `omni.ja` kaynağından doğrulandı: `item-tag` bildirimi
+   önbelleği hâlâ temizlemiyor, düzeltme hâlâ gerekli. CI'ın `9.*` sınırına
+   neden takılmadığı da anlaşıldı: scaffold test derlemesinde
+   `strict_max_version` değerini `999.*.*` yapıyor, yani testler sürüm
+   sınırını denetlemez. Kalan: `.xpi`'yi kullanıcının Zotero'suna kurmak.
+2. Kardeş deponun CI testi Zotero 10'daki çoklu koleksiyon değişikliği
+   yüzünden kırmızıydı; 0.2.0'da düzeltildi.
 3. Dependabot (`.github/dependabot.yml`) push'tan hemen sonra 5 PR açtı
    (16.12.2026). Bunların çoğu major sürüm atlaması: TypeScript 7, ESLint 10,
    Mocha 12, `@types/node` 26; bir de küçük güncellemeler grubu. Hiçbiri

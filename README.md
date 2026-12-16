@@ -8,8 +8,8 @@ Adds a **Tags** column to the Zotero items list.
 - Stays up to date when tags are added, renamed or deleted
 - Follows the Tag Selector's "Display Automatic" setting
 
-Status: early development. Tested on Zotero 9.0.6 (Windows). Zotero 7 and 8 are
-declared compatible but have not been tested yet.
+Status: early development. Tested on Zotero 9.0.6 (Windows) and 10.0.10
+(Linux). Zotero 7 and 8 are declared compatible but have not been tested yet.
 
 ## How it works
 
