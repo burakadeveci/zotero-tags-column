@@ -2,6 +2,8 @@
 
 Adds a **Tags** column to the Zotero items list.
 
+![The Tags column in the Zotero items list, sorted by year](docs/screenshot.png)
+
 - Add it like any other column: right-click the column header → Tags
 - Shows each item's tags alphabetically; click the header to sort by them
   (untagged items last)

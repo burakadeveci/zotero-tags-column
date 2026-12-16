@@ -36,6 +36,11 @@ açıklamalarda.
   Zotero 10 için sınır `10.*` yapıldı.
 - **16.12.2026:** Depo herkese açıldı, v0.3.1 yayınlandı. Yeni sürüm için: `package.json`
   sürümünü artır, commit'le, `git tag -a vX.Y.Z` ve tag'i push et.
+- **16.12.2026:** README'ye ekran görüntüsü eklendi (`docs/screenshot.png`).
+  Kullanıcının ekranına dokunmadan çekildi: görünmez bir KDE ekranı
+  (`kwin_wayland --virtual`) içinde Xwayland `:99`, Zotero `DISPLAY=:99` ile
+  geçici bir `describe.only` testinden açıldı. Örnek veri klasik bilim
+  yayınlarıydı, ayrı test profili kullanıldı.
 
 Asıl geliştirme sohbeti (16–17.09) Claude Code'un 30 günlük otomatik
 temizliğinde silindi. Geriye yalnızca kullanıcının kendi mesajları kaldı. Bu
