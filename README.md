@@ -8,8 +8,17 @@ Adds a **Tags** column to the Zotero items list.
 - Stays up to date when tags are added, renamed or deleted
 - Follows the Tag Selector's "Display Automatic" setting
 
-Status: early development. Tested on Zotero 9.0.6 (Windows) and 10.0.10
-(Linux). Zotero 7 and 8 are declared compatible but have not been tested yet.
+Status: early development. Tested on Zotero 9.0.6 (Windows) and 10.0.8 /
+10.0.10 (Linux); CI also runs the tests on Windows. Zotero 7 and 8 are
+declared compatible but have not been tested yet.
+
+## Installation
+
+1. Download `tags-column.xpi` from the [latest release](https://github.com/burakadeveci/zotero-tags-column/releases/latest).
+2. In Zotero: **Tools → Plugins**, click the gear icon → **Install Plugin From
+   File…** and pick the downloaded file.
+
+Zotero checks for updates of the plugin by itself.
 
 ## How it works
 
