@@ -1,6 +1,6 @@
 # Devir notu: Tags Column
 
-Son güncelleme: 16.12.2026. Ajan kuralları [CLAUDE.md](../CLAUDE.md) dosyasında,
+Son güncelleme: 16.12.2026. Ajan kuralları [AGENTS.md](../AGENTS.md) (proje) ve [CLAUDE.md](../CLAUDE.md) (bu kullanıcıyla çalışma) dosyalarında,
 mimari [README.md](../README.md) dosyasında ve kaynak dosyaların başındaki
 açıklamalarda.
 
@@ -41,6 +41,9 @@ açıklamalarda.
   (`kwin_wayland --virtual`) içinde Xwayland `:99`, Zotero `DISPLAY=:99` ile
   geçici bir `describe.only` testinden açıldı. Örnek veri klasik bilim
   yayınlarıydı, ayrı test profili kullanıldı.
+- **16.12.2026:** README'ye CI rozeti, "Design decisions" ve doğruluğun nasıl
+  ölçüldüğü eklendi. Proje kuralları araçtan bağımsız `AGENTS.md`'ye taşındı;
+  `CLAUDE.md` ona yönlendiriyor ve Linux geliştirmesini de anlatıyor.
 
 Asıl geliştirme sohbeti (16–17.09) Claude Code'un 30 günlük otomatik
 temizliğinde silindi. Geriye yalnızca kullanıcının kendi mesajları kaldı. Bu
