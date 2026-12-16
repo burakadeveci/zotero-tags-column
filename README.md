@@ -1,5 +1,7 @@
 # Tags Column for Zotero
 
+[![CI](https://github.com/burakadeveci/zotero-tags-column/actions/workflows/ci.yml/badge.svg)](https://github.com/burakadeveci/zotero-tags-column/actions/workflows/ci.yml)
+
 Adds a **Tags** column to the Zotero items list.
 
 ![The Tags column in the Zotero items list, sorted by year](docs/screenshot.png)
@@ -37,6 +39,34 @@ is renamed or deleted; it is isolated and documented in
 | `addon/locale/*/addon.ftl`       | Strings (en-US, tr-TR)                       |
 | `test/*.test.ts`                 | Tests that run inside a real Zotero          |
 
+## Design decisions
+
+**A column, not a filter next to the search box.** The project started as a
+tag filter beside the quick search (versions 0.1–0.2). What was really wanted
+was to see each item's tags next to Title and Creator, and to sort by them; a
+column does that, and people who do not want it simply leave it hidden. The
+search-box filter was removed in 0.3.0, and filtering moved to its own plugin.
+
+**Filtering lives in a separate plugin,
+[Column Filters](https://github.com/burakadeveci/zotero-column-filters).** This
+column uses Zotero's public `ItemTreeManager.registerColumn` API and should
+survive Zotero updates. Filtering needs Zotero internals and will break more
+often. Splitting them keeps this plugin small and stable; Column Filters can
+still filter this column when both are installed.
+
+**One Zotero internal, isolated, to keep the column correct.** When a tag is
+renamed or deleted, Zotero notifies the items list but keeps its cached row
+values, so the column showed the old tag. Staying strictly on the public API
+would have meant accepting stale values. Instead the plugin clears the cached
+rows of the affected items; this is the only internal it touches, and it is
+documented in [`src/modules/zoteroInternals.ts`](src/modules/zoteroInternals.ts).
+The rename and delete tests fail without it.
+
+**Follow the Tag Selector's "Display Automatic" setting** instead of having
+an option of its own. When the Tag Selector hides automatic tags (those added
+by import or translators), the column hides them too, so both always show the
+same set of tags.
+
 ## Development
 
 Built on [zotero-plugin-template](https://github.com/windingwind/zotero-plugin-template).
@@ -58,6 +88,19 @@ Built on [zotero-plugin-template](https://github.com/windingwind/zotero-plugin-t
 | `npm run test:once` | Runs the tests in a throwaway Zotero profile, then exits     |
 | `npm test`          | Same, but stays open and reruns on change                    |
 | `npm run lint:fix`  | Formats and lints                                            |
+
+### How correctness is checked
+
+Every push and pull request runs [CI](.github/workflows/ci.yml):
+
+- **lint**: Prettier and ESLint (`npm run lint:check`)
+- **build**: builds the plugin and type-checks it with `tsc --noEmit`
+- **test**: the tests run inside a real Zotero, on Linux against the Zotero
+  release and the beta, and on Windows against the release. The beta run warns
+  early when a Zotero update changes something the plugin relies on.
+
+Bug fixes come with a test that fails without the fix; the stale-tag problem
+above was confirmed that way.
 
 To install the built plugin by hand: Zotero → Tools → Plugins → gear icon →
 Install Plugin From File → pick the `.xpi`.
