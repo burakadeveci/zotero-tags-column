@@ -1,6 +1,6 @@
 # Tags Column for Zotero
 
-[![CI](https://github.com/burakadeveci/zotero-tags-column/actions/workflows/ci.yml/badge.svg)](https://github.com/burakadeveci/zotero-tags-column/actions/workflows/ci.yml) [![Zotero 中文社区 · 已收录](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/)
+[![CI](https://github.com/burakadeveci/zotero-tags-column/actions/workflows/ci.yml/badge.svg)](https://github.com/burakadeveci/zotero-tags-column/actions/workflows/ci.yml) [![Zotero 中文社区 · 已收录](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/) [![Zotero Plugins grade](https://zoteroplugins.org/badge/zotero-tags-column.svg)](https://zoteroplugins.org/p/zotero-tags-column) [![License: AGPL-3.0](https://img.shields.io/github/license/burakadeveci/zotero-tags-column)](LICENSE)
 
 Adds a **Tags** column to the Zotero items list.
 
