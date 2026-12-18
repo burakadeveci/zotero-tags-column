@@ -44,6 +44,10 @@ açıklamalarda.
 - **16.12.2026:** README'ye CI rozeti, "Design decisions" ve doğruluğun nasıl
   ölçüldüğü eklendi. Proje kuralları araçtan bağımsız `AGENTS.md`'ye taşındı;
   `CLAUDE.md` ona yönlendiriyor ve Linux geliştirmesini de anlatıyor.
+- **19.12.2026:** Terminaldeki Claude Code ile uçtan uca test yapıldı: üretim
+  `.xpi`'leri temiz bir deneme profiline Eklenti Yöneticisi'nden kuruldu,
+  görünmez ekranda (`:99`) gerçek fare ve klavye olaylarıyla (XTest) denendi,
+  6000 öğelik kütüphanede hız ölçüldü (sonuçlar README'de). İki küçük hata bulundu, düzeltilmedi (karar gerekiyor): Etiketler'e göre sıralıyken etiket yeniden adlandırılınca ya da silinince liste yeniden sıralanmıyor; Etiketler'e göre sıralıyken eklenti kapatılınca Zotero var olmayan bir sütuna göre sıralı kalıyor. Ayrıntılar ve ölçümler deponun dışındaki `logs/e2e-report.md` dosyasında.
 
 Asıl geliştirme sohbeti (16–17.09) Claude Code'un 30 günlük otomatik
 temizliğinde silindi. Geriye yalnızca kullanıcının kendi mesajları kaldı. Bu
