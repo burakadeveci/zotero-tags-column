@@ -24,9 +24,13 @@ async function onMainWindowLoad(_win: _ZoteroTypes.MainWindow): Promise<void> {
 
 async function onMainWindowUnload(_win: Window): Promise<void> {}
 
-function onShutdown(): void {
+/**
+ * @param removing The plugin is being disabled or removed, not upgraded or
+ *   reloaded (see addon/bootstrap.js).
+ */
+async function onShutdown(removing = false): Promise<void> {
   // Plugin disabled, removed or hot-reloaded while Zotero keeps running
-  unregisterTagsColumn();
+  await unregisterTagsColumn(removing);
   ztoolkit.unregisterAll();
   addon.data.alive = false;
   // @ts-expect-error - Plugin instance is not typed

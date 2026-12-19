@@ -17,6 +17,13 @@ describe("tags column", function () {
   const columns = () => view.tree._getColumns() as any[];
   const columnIndex = (dataKey: string) =>
     columns().findIndex((c) => c.dataKey === dataKey);
+  // The test items' titles in list order
+  const order = () =>
+    [tagged, single, untagged]
+      .map((item) => ({ item, index: view.getRowIndexByID(item.id) }))
+      .sort((a, b) => a.index - b.index)
+      .map(({ item }) => item.getField("title"))
+      .join();
 
   async function waitFor(
     condition: () => boolean,
@@ -86,14 +93,9 @@ describe("tags column", function () {
     view.tree._columns.toggleHidden(columnIndex(key));
     view.tree._columns.toggleSort(columnIndex(key));
 
-    const order = () =>
-      [tagged, single, untagged]
-        .map((item) => ({ item, index: view.getRowIndexByID(item.id) }))
-        .sort((a, b) => a.index - b.index)
-        .map(({ item }) => item.getField("title"));
     await waitFor(
-      () => order().join() === "Column A,Column C,Column B",
-      () => `sorted order (got ${order().join()})`,
+      () => order() === "Column A,Column C,Column B",
+      () => `sorted order (got ${order()})`,
     );
   });
 
@@ -116,6 +118,21 @@ describe("tags column", function () {
     );
   });
 
+  it("re-sorts and keeps the selection when a tag is renamed", async function () {
+    assert.equal(view.getSortField(), key);
+    await pane.selectItem(single.id);
+    // Column A's first tag "col-alpha" becomes its last: it moves after Column C
+    await Zotero.Tags.rename(libraryID(), "col-alpha", "col-zz");
+    await waitFor(
+      () => order() === "Column C,Column A,Column B",
+      () => `order after rename (got ${order()})`,
+    );
+    assert.deepEqual(
+      pane.getSelectedItems().map((i: Zotero.Item) => i.id),
+      [single.id],
+    );
+  });
+
   it("updates when a tag is deleted from the library", async function () {
     cell(single);
     const tagID = Zotero.Tags.getID("col-beta") as number;
@@ -126,6 +143,14 @@ describe("tags column", function () {
     );
   });
 
+  it("re-sorts when a tag is deleted from the library", async function () {
+    // Column C lost its only tag in the previous test: untagged items go last
+    await waitFor(
+      () => order() === "Column A,Column B,Column C",
+      () => `order after delete (got ${order()})`,
+    );
+  });
+
   it("follows the Tag Selector's Display Automatic setting", async function () {
     single.addTag("col-auto", 1);
     await single.saveTx();
@@ -133,5 +158,30 @@ describe("tags column", function () {
 
     Zotero.Prefs.set("tagSelector.showAutomatic", false);
     await waitFor(() => cell(single) === "", "automatic tag hidden");
+  });
+
+  it("sorts by Title when disabled while sorted by Tags", async function () {
+    if (view.getSortField() !== key)
+      view.tree._columns.toggleSort(columnIndex(key));
+    await waitFor(() => view.getSortField() === key, "sorted by tags");
+
+    const { AddonManager } = ChromeUtils.importESModule(
+      "resource://gre/modules/AddonManager.sys.mjs",
+    ) as any;
+    const plugin = await AddonManager.getAddonByID(config.addonID);
+    await plugin.disable();
+    try {
+      await waitFor(() => columnIndex(key) === -1, "column removed");
+      // Zotero used to keep "sorting" by the removed column
+      assert.equal(view.getSortField(), "title");
+      assert.exists(columns().find((c) => c.dataKey === view.getSortField()));
+    } finally {
+      await plugin.enable();
+      await waitFor(
+        () => !!(Zotero as any)[config.addonInstance]?.data.initialized,
+        "plugin started again",
+      );
+    }
+    await waitFor(() => columnIndex(key) !== -1, "column back");
   });
 });

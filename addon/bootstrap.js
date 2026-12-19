@@ -47,7 +47,9 @@ async function shutdown({ id, version, resourceURI, rootURI }, reason) {
     return;
   }
 
-  await Zotero.__addonInstance__?.hooks.onShutdown();
+  // Disabled or removed (not upgraded): the plugin's column will not come back
+  const removing = reason === ADDON_DISABLE || reason === ADDON_UNINSTALL;
+  await Zotero.__addonInstance__?.hooks.onShutdown(removing);
 
   if (chromeHandle) {
     chromeHandle.destruct();
