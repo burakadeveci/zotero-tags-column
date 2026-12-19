@@ -1,7 +1,7 @@
 {
   "name": "zotero-tags-column",
   "type": "module",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Adds a sortable Tags column to the Zotero items list",
   "config": {
     "addonName": "Tags Column",

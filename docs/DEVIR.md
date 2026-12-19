@@ -8,16 +8,16 @@ açıklamalarda.
 
 | Konu                      | Durum                                                                                                                                                                |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sürüm                     | 0.3.1 (`package.json`)                                                                                                                                               |
+| Sürüm                     | 0.3.2 (`package.json`)                                                                                                                                               |
 | ID                        | `tags-column@burakadeveci.github.io` (eskiden `toolbar-tag-filter@…`)                                                                                                |
 | Test edilen Zotero        | Yerelde 9.0.6 (Windows) ve 10.0.10/10.0.11 (Linux, 19.12.2026, 11/11). CI'da Zotero beta kanalı. 7 ve 8 denenmedi.                                                   |
 | Testler                   | 11 test (`test/*.test.ts`), gerçek bir Zotero içinde koşar                                                                                                           |
 | Kullanıcının Zotero'sunda | Linux makinesinde (Zotero 10.0.10, `~/.zotero`) 0.3.1 kurulu ve etkin (16.12.2026). Windows makinesine henüz kurulmadı.                                              |
-| Yayın                     | v0.3.1, 16.12.2026'da GitHub Releases'ta yayınlandı (CI `release.yml`). `update.json` 'release' etiketinde; kurulu eklentiler güncellemeleri kendiliğinden alır.     |
+| Yayın                     | v0.3.2, 19.12.2026'da GitHub Releases'ta yayınlandı (CI `release.yml`). `update.json` 'release' etiketinde; kurulu eklentiler güncellemeleri kendiliğinden alır.     |
 | Depo                      | GitHub'da **herkese açık** (16.12.2026'dan beri): `burakadeveci/zotero-tags-column`                                                                                  |
 | CI                        | Her push'ta lint, build ve test; test üç ortamda: Linux + Zotero release, Linux + Zotero beta, Windows + Zotero release. 16.12.2026'da hepsi yeşil (Windows'ta 8/8). |
 | Yerel derleme             | `.scaffold/build/tags-column.xpi` 0.3.1, 16.12.2026'da Linux'ta production modda derlendi; `tsc` temiz.                                                              |
-| Kardeş depo               | [zotero-column-filters](https://github.com/burakadeveci/zotero-column-filters) 0.2.0 (yalnızca Zotero 10)                                                            |
+| Kardeş depo               | [zotero-column-filters](https://github.com/burakadeveci/zotero-column-filters) 0.2.2 (yalnızca Zotero 10)                                                            |
 
 ## Geçmiş
 
@@ -55,7 +55,7 @@ açıklamalarda.
   ek iş yapılmaz. (2) `bootstrap.js` kapatma nedenini iletir; eklenti
   kapatılır ya da kaldırılırken (güncellemede değil) liste Etiketler'e göre
   sıralıysa Başlık başlığına tıklanmış gibi Başlık'a göre sıralanır. Üç yeni
-  test düzeltme olmadan başarısız oluyor; 10.0.11'de 11/11 geçti.
+  test düzeltme olmadan başarısız oluyor; 10.0.11'de 11/11 geçti. 0.3.2 olarak yayınlandı.
 
 Asıl geliştirme sohbeti (16–17.09) Claude Code'un 30 günlük otomatik
 temizliğinde silindi. Geriye yalnızca kullanıcının kendi mesajları kaldı. Bu
