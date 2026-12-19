@@ -24,6 +24,9 @@ Status: early development. For the tested Zotero versions, see
 2. In Zotero: **Tools → Plugins**, click the gear icon → **Install Plugin From
    File…** and pick the downloaded file.
 
+If you use [Add-on Market for Zotero](https://github.com/syt2/zotero-addons),
+you can also search for **Tags Column** there and install it in one click.
+
 Zotero checks for updates of the plugin by itself.
 
 ## How it works
