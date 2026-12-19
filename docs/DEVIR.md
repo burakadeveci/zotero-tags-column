@@ -1,6 +1,6 @@
 # Devir notu: Tags Column
 
-Son güncelleme: 16.12.2026. Ajan kuralları [AGENTS.md](../AGENTS.md) (proje) ve [CLAUDE.md](../CLAUDE.md) (bu kullanıcıyla çalışma) dosyalarında,
+Son güncelleme: 19.12.2026. Ajan kuralları [AGENTS.md](../AGENTS.md) (proje) ve [CLAUDE.md](../CLAUDE.md) (bu kullanıcıyla çalışma) dosyalarında,
 mimari [README.md](../README.md) dosyasında ve kaynak dosyaların başındaki
 açıklamalarda.
 
@@ -10,8 +10,8 @@ açıklamalarda.
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Sürüm                     | 0.3.1 (`package.json`)                                                                                                                                               |
 | ID                        | `tags-column@burakadeveci.github.io` (eskiden `toolbar-tag-filter@…`)                                                                                                |
-| Test edilen Zotero        | Yerelde 9.0.6 (Windows) ve 10.0.10 (Linux, 16.12.2026, 8/8). CI'da Zotero beta kanalı. 7 ve 8 denenmedi.                                                             |
-| Testler                   | 8 test (`test/*.test.ts`), gerçek bir Zotero içinde koşar                                                                                                            |
+| Test edilen Zotero        | Yerelde 9.0.6 (Windows) ve 10.0.10/10.0.11 (Linux, 19.12.2026, 11/11). CI'da Zotero beta kanalı. 7 ve 8 denenmedi.                                                   |
+| Testler                   | 11 test (`test/*.test.ts`), gerçek bir Zotero içinde koşar                                                                                                           |
 | Kullanıcının Zotero'sunda | Linux makinesinde (Zotero 10.0.10, `~/.zotero`) 0.3.1 kurulu ve etkin (16.12.2026). Windows makinesine henüz kurulmadı.                                              |
 | Yayın                     | v0.3.1, 16.12.2026'da GitHub Releases'ta yayınlandı (CI `release.yml`). `update.json` 'release' etiketinde; kurulu eklentiler güncellemeleri kendiliğinden alır.     |
 | Depo                      | GitHub'da **herkese açık** (16.12.2026'dan beri): `burakadeveci/zotero-tags-column`                                                                                  |
@@ -47,7 +47,15 @@ açıklamalarda.
 - **19.12.2026:** Terminaldeki Claude Code ile uçtan uca test yapıldı: üretim
   `.xpi`'leri temiz bir deneme profiline Eklenti Yöneticisi'nden kuruldu,
   görünmez ekranda (`:99`) gerçek fare ve klavye olaylarıyla (XTest) denendi,
-  6000 öğelik kütüphanede hız ölçüldü (sonuçlar README'de). İki küçük hata bulundu, düzeltilmedi (karar gerekiyor): Etiketler'e göre sıralıyken etiket yeniden adlandırılınca ya da silinince liste yeniden sıralanmıyor; Etiketler'e göre sıralıyken eklenti kapatılınca Zotero var olmayan bir sütuna göre sıralı kalıyor. Ayrıntılar ve ölçümler deponun dışındaki `logs/e2e-report.md` dosyasında.
+  6000 öğelik kütüphanede hız ölçüldü (sonuçlar README'de). İki küçük hata bulundu: Etiketler'e göre sıralıyken etiket yeniden adlandırılınca ya da silinince liste yeniden sıralanmıyordu; Etiketler'e göre sıralıyken eklenti kapatılınca Zotero var olmayan bir sütuna göre sıralı kalıyordu. Ayrıntılar ve ölçümler deponun dışındaki `logs/e2e-report.md` dosyasında.
+- **19.12.2026:** Kullanıcı iki hatanın da düzeltilmesini istedi. (1) Etiketler'e
+  göre sıralıyken etkilenen ve listede görünen öğeler, Zotero'nun öğe
+  düzenlemede kullandığı `itemsView.notify('modify', 'item', ids)` yoluna
+  verilir: yeni yerlerine taşınır, seçim ve kaydırma korunur. Başka sıralamada
+  ek iş yapılmaz. (2) `bootstrap.js` kapatma nedenini iletir; eklenti
+  kapatılır ya da kaldırılırken (güncellemede değil) liste Etiketler'e göre
+  sıralıysa Başlık başlığına tıklanmış gibi Başlık'a göre sıralanır. Üç yeni
+  test düzeltme olmadan başarısız oluyor; 10.0.11'de 11/11 geçti.
 
 Asıl geliştirme sohbeti (16–17.09) Claude Code'un 30 günlük otomatik
 temizliğinde silindi. Geriye yalnızca kullanıcının kendi mesajları kaldı. Bu

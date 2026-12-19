@@ -9,7 +9,10 @@ Adds a **Tags** column to the Zotero items list.
 - Add it like any other column: right-click the column header → Tags
 - Shows each item's tags alphabetically; click the header to sort by them
   (untagged items last in ascending order)
-- Stays up to date when tags are added, renamed or deleted
+- Stays up to date, and in order when sorted by Tags, when tags are added,
+  renamed or deleted
+- Disabling or removing the plugin while sorted by Tags sorts the list by
+  Title again
 - Follows the Tag Selector's "Display Automatic" setting
 
 Status: early development. For the tested Zotero versions, see
@@ -26,14 +29,15 @@ Zotero checks for updates of the plugin by itself.
 ## How it works
 
 The column uses the public `Zotero.ItemTreeManager` API. Zotero sorts by the
-text the column shows. One Zotero internal is needed to refresh rows when a tag
-is renamed or deleted; it is isolated and documented in
+text the column shows. A few Zotero internals are needed to refresh and
+re-sort rows when a tag is renamed or deleted, and to leave a valid sort
+behind when the plugin is disabled; they are isolated and documented in
 [`src/modules/zoteroInternals.ts`](src/modules/zoteroInternals.ts).
 
 | File                             | Role                                         |
 | -------------------------------- | -------------------------------------------- |
 | `src/modules/tagsColumn.ts`      | Registers the column and keeps it up to date |
-| `src/modules/zoteroInternals.ts` | Row cache refresh through Zotero internals   |
+| `src/modules/zoteroInternals.ts` | Row refresh and sorting via Zotero internals |
 | `src/hooks.ts`                   | Plugin lifecycle (startup, shutdown)         |
 | `addon/locale/*/addon.ftl`       | Strings (en-US, tr-TR)                       |
 | `test/*.test.ts`                 | Tests that run inside a real Zotero          |
@@ -53,13 +57,19 @@ survive Zotero updates. Filtering needs Zotero internals and will break more
 often. Splitting them keeps this plugin small and stable; Column Filters can
 still filter this column when both are installed.
 
-**One Zotero internal, isolated, to keep the column correct.** When a tag is
-renamed or deleted, Zotero notifies the items list but keeps its cached row
-values, so the column showed the old tag. Staying strictly on the public API
-would have meant accepting stale values. Instead the plugin clears the cached
-rows of the affected items; this is the only internal it touches, and it is
-documented in [`src/modules/zoteroInternals.ts`](src/modules/zoteroInternals.ts).
-The rename and delete tests fail without it.
+**A few Zotero internals, isolated, to keep the column correct.** When a tag
+is renamed or deleted, Zotero notifies the items list but keeps its cached row
+values and the rows' order, so the column showed the old tag and, when sorted
+by Tags, the list fell out of order. Staying strictly on the public API would
+have meant accepting stale values. Instead the plugin clears the cached rows of
+the affected items and, only while the list is sorted by Tags, hands them to
+the same path Zotero uses when an item is edited: it moves them to their new
+place and keeps the selection and scroll position. When the plugin is disabled
+or removed while sorted by Tags, it sorts the list by Title, as a click on the
+Title header would; otherwise Zotero keeps sorting by a column it no longer
+has. All of this is documented in
+[`src/modules/zoteroInternals.ts`](src/modules/zoteroInternals.ts), and the
+rename, delete and disable tests fail without it.
 
 **Follow the Tag Selector's "Display Automatic" setting** instead of having
 an option of its own. When the Tag Selector hides automatic tags (those added
@@ -78,19 +88,19 @@ same set of tags.
   whole, so effectively by their alphabetically first tag. You cannot sort by
   one particular tag. In descending order untagged items come first, as empty
   values do in every Zotero column.
-- **Renaming or deleting a tag does not re-sort the list.** While the list is
-  sorted by Tags, the cells update but the rows keep their place until the
-  next sort.
-- **Disabling the plugin while sorted by Tags** leaves Zotero sorted by a
-  column that no longer exists: the header's context menu misses its
-  secondary-sort entry until another column header is clicked.
-- **The one Zotero internal can break.** If a Zotero update changes the row
-  cache described above, renamed or deleted tags will show their old names
-  again. The rename and delete tests catch this, also in the beta CI run.
+- **The Zotero internals can break.** If a Zotero update changes the row cache
+  or the sorting code described above, renamed or deleted tags may show their
+  old names or keep their old place again. The rename, delete and disable
+  tests catch this, also in the beta CI run.
 - **Sorting by Tags is the slowest step.** On a library of 6000 items with
   1500 tags it takes about 0.7 s, against 0.3 s for Title (Linux, Intel
   i5-1135G7, real clicks, median of at least three runs). Larger libraries
-  have not been measured.
+  have not been measured. While sorted by Tags, renaming or deleting a tag
+  used by several items re-sorts the whole list, as Zotero does when several
+  items are edited at once.
+- **The sort is not kept after disabling.** Disabling and enabling the plugin
+  again while sorted by Tags leaves the list sorted by Title. An update keeps
+  the sort.
 
 ## Development
 
